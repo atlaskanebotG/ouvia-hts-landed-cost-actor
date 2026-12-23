@@ -1,0 +1,27 @@
+{
+  "$schema": "https://apify.com/schemas/v1/output.json",
+  "actorOutputSchemaVersion": 1,
+  "title": "OUVIA US HTS Tariff & Landed Cost Lookup output",
+  "description": "HTS lookup results and landed-cost estimates are stored in the default dataset. A per-run summary is stored in the default key-value store under the SUMMARY key.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "HTS results and landed cost",
+      "description": "All dataset records: one row per HTS match (or per no-result/error query), with parsed general, special, and Column 2 duty rates and the landed-cost breakdown when requested.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "resultsCsv": {
+      "type": "string",
+      "title": "HTS results (CSV)",
+      "description": "Same dataset records exported as CSV.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=csv"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "SUMMARY record: queries requested/processed, records pushed, landed-cost calculations, charged events, errors, charge-limit stop flag, finish time, and USITC request count.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

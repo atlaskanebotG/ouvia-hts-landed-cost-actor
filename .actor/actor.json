@@ -6,6 +6,7 @@
   "description": "Look up US Harmonized Tariff Schedule (HTS) codes and duty rates from the official USITC HTS REST API, parse general/special/Column 2 rates, and estimate landed cost with CBP MPF and HMF.",
   "version": "0.1",
   "input": "./input_schema.json",
+  "output": "./output_schema.json",
   "dockerfile": "../Dockerfile",
   "minMemoryMbytes": 256,
   "maxMemoryMbytes": 1024
