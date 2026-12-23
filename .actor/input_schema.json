@@ -1,0 +1,128 @@
+{
+  "$schema": "https://apify.com/schemas/v1/input.ide.json",
+  "title": "OUVIA US HTS Tariff & Landed Cost Lookup input",
+  "description": "HTS codes or product keywords to look up in the official USITC Harmonized Tariff Schedule, plus optional landed-cost inputs.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "queries": {
+      "title": "HTS codes or keywords",
+      "type": "array",
+      "description": "One or more HTS numbers (e.g. 8517.13.00) or product keywords (e.g. coffee maker). Up to 100 per run.",
+      "editor": "stringList",
+      "prefill": [
+        "8517.13.00",
+        "coffee maker"
+      ]
+    },
+    "maxResultsPerQuery": {
+      "title": "Max results per query",
+      "type": "integer",
+      "description": "Maximum HTS lines returned per query (1-100).",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "includeChapter99": {
+      "title": "Include Chapter 99 lines",
+      "type": "boolean",
+      "description": "Include Chapter 99 special-provision lines (temporary/additional duties) in results.",
+      "default": false
+    },
+    "landedCost": {
+      "title": "Landed cost (optional)",
+      "type": "object",
+      "description": "Provide customsValueUsd to add a landed-cost estimate. Specific duties also need quantity and quantityUnit.",
+      "editor": "json",
+      "properties": {
+        "customsValueUsd": {
+          "title": "Customs value (USD)",
+          "type": "number",
+          "description": "Entered customs value of the goods in USD."
+        },
+        "quantity": {
+          "title": "Quantity",
+          "type": "number",
+          "description": "Quantity in the duty unit (needed for specific duties such as ¢/kg)."
+        },
+        "quantityUnit": {
+          "title": "Quantity unit",
+          "type": "string",
+          "description": "Unit of quantity, e.g. kg, liter, each, doz, prs."
+        },
+        "freightUsd": {
+          "title": "Freight (USD)",
+          "type": "number",
+          "description": "Freight cost to add to landed cost."
+        },
+        "insuranceUsd": {
+          "title": "Insurance (USD)",
+          "type": "number",
+          "description": "Insurance cost to add to landed cost."
+        },
+        "transportMode": {
+          "title": "Transport mode",
+          "type": "string",
+          "description": "ocean (HMF applies), air or ground.",
+          "enum": [
+            "ocean",
+            "air",
+            "ground"
+          ],
+          "default": "ocean"
+        },
+        "additionalTariffPercent": {
+          "title": "Additional tariff (%)",
+          "type": "number",
+          "description": "User-supplied overlay for Section 301/232, reciprocal or Chapter 99 additional duties, as a percent of customs value."
+        },
+        "rateColumn": {
+          "title": "Rate column",
+          "type": "string",
+          "description": "general (Column 1 General), special (FTA/preference programs) or other (Column 2).",
+          "enum": [
+            "general",
+            "special",
+            "other"
+          ],
+          "default": "general"
+        },
+        "specialProgram": {
+          "title": "Special program code",
+          "type": "string",
+          "description": "Program code when rateColumn is special, e.g. S (USMCA), KR, AU."
+        },
+        "entryType": {
+          "title": "Entry type",
+          "type": "string",
+          "description": "Entry type for the Merchandise Processing Fee.",
+          "enum": [
+            "formal",
+            "informal_automated",
+            "informal_manual",
+            "informal_cbp_prepared"
+          ],
+          "default": "formal"
+        },
+        "entryDate": {
+          "title": "Entry date",
+          "type": "string",
+          "description": "ISO date (YYYY-MM-DD) used to pick the MPF fiscal-year min/max. Defaults to the run date."
+        },
+        "applyTo": {
+          "title": "Apply landed cost to",
+          "type": "string",
+          "description": "best_match (default) or all returned lines.",
+          "enum": [
+            "best_match",
+            "all"
+          ],
+          "default": "best_match"
+        }
+      }
+    }
+  },
+  "required": [
+    "queries"
+  ]
+}

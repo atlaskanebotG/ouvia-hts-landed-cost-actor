@@ -1,0 +1,31 @@
+{
+  "name": "ouvia-us-hts-tariff-landed-cost-lookup",
+  "version": "0.1.0",
+  "description": "OUVIA US HTS Tariff & Landed Cost Lookup - Apify Store pay-per-event Actor",
+  "type": "module",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "start": "node dist/main.js",
+    "test": "npm run build && node --test \"test/**/*.test.js\"",
+    "audit:prod": "npm audit --omit=dev"
+  },
+  "dependencies": {
+    "apify": "4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "7.1.2"
+  },
+  "overrides": {
+    "css-what": "8.1.0",
+    "domutils": "4.1.2",
+    "parse5": "8.1.1",
+    "htmlparser2": "12.0.0"
+  }
+}

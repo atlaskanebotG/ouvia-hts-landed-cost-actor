@@ -1,0 +1,13 @@
+{
+  "hts-lookup": {
+    "eventTitle": "HTS lookup",
+    "eventDescription": "One HTS code or keyword lookup against the official USITC HTS, returning matching lines with parsed duty rates.",
+    "eventPriceUsd": 0.004,
+    "isPrimaryEvent": true
+  },
+  "landed-cost-calculation": {
+    "eventTitle": "Landed cost calculation",
+    "eventDescription": "One landed-cost breakdown (duty, user-supplied additional tariff, CBP MPF, HMF, freight, insurance) for an HTS line.",
+    "eventPriceUsd": 0.005
+  }
+}

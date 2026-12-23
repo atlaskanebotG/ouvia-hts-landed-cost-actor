@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-test/
+storage/
+apify_storage/
+*.log
+.env
+.env.*

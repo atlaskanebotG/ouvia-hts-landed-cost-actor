@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-test
+storage
+apify_storage
+test
+fixtures
+.git
+*.log
+.env
